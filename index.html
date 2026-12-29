@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="description" content="แบบร่าง 3 มิติ หมุน ซูม เปลี่ยนกรอบ 7 แบบ และแยกชิ้นดูได้">
+<meta property="og:title" content="กรอบรูป 7.3 นิ้ว V3 ทรง A07 Soft Curve">
+<meta property="og:description" content="แบบร่าง 3 มิติ หมุน ซูม เปลี่ยนกรอบ 7 แบบ และแยกชิ้นดูได้">
+<title>กรอบรูป 7.3 นิ้ว V3 Chain Captain อยู่ด้านข้าง</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dccab4,#5a493c);--panel:light-dark(#fffaf3,#1b1613);--ink:light-dark(#2a1d16,#f5ebdf);--soft:light-dark(#6b594c,#bfae9e);--line:light-dark(#d9c8b5,#44372d);--hot:light-dark(#6b3320,#e0a94e);--on:light-dark(#fffaf3,#1b1613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",Thonburi,system-ui,sans-serif;overflow-x:clip}
+#stage{position:relative;height:calc(100vh - 210px);height:calc(100svh - 210px);min-height:400px;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:absolute;inset:18px 24px auto;pointer-events:none}
+h1{font-size:clamp(24px,3vw,38px);line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
+header p{margin:4px 0 0;max-width:46em}
+.wall header{color:#2a1d16}.wall #lead{stroke:#2a1d16}.wall #lead circle{fill:#2a1d16}
+#load{position:absolute;inset:0;display:grid;place-items:center}
+[hidden]{display:none!important}
+.tag{position:absolute;left:0;top:0;background:var(--panel);border-radius:6px;padding:2px 9px;font-size:14px;font-weight:500;white-space:nowrap;pointer-events:none}
+#lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:var(--ink);stroke-width:1.5}
+#lead circle{fill:var(--ink);stroke:none}
+#zm{position:absolute;right:16px;bottom:16px;display:grid;gap:8px}#zm button{width:48px;min-height:48px;justify-content:center;padding:0;background:var(--panel);font-size:24px;line-height:1}
+#ctl{background:var(--panel);padding:12px 24px 16px;display:grid;gap:10px}
+.r{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;display:flex;align-items:center;gap:8px}
+button[aria-pressed=true]{background:var(--hot);color:var(--on);border-color:var(--hot);font-weight:600}
+button i{width:20px;height:20px;border-radius:4px;border:4px solid}
+label{display:flex;align-items:center;gap:10px;min-height:44px}.ex{flex:1 1 240px}.ex input{flex:1}
+input{accent-color:var(--hot)}input[type=checkbox]{width:20px;height:20px;margin:0}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+section.t{padding:36px 24px;max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 40px}
+h2{font-size:21px;line-height:1.3;margin:0 0 6px}p{margin:0;max-width:64ch}
+@media(max-width:700px){#stage{height:62svh}header{inset:12px 16px auto}header p{font-size:15px}#ctl{padding:10px 16px 14px}button{padding:0 11px}.tag{font-size:13px;padding:1px 6px}section.t{padding:28px 16px}}
+</style>
+</head>
+<body>
+<main>
+<div id="stage">
+  <canvas id="c" aria-label="โมเดล 3 มิติของกรอบรูป ลากเพื่อหมุน"></canvas>
+  <svg id="lead" aria-hidden="true"></svg><div id="tags"></div>
+  <header><h1>V3 ทรง A07 Soft Curve</h1><p>แบบร่างสำหรับจอ 7.3 นิ้ว ลากเพื่อหมุน เลื่อนล้อเมาส์หรือถ่างสองนิ้วเพื่อซูม</p></header>
+  <div id="zm"><button id="zi" aria-label="ซูมเข้า">+</button><button id="zo" aria-label="ซูมออก">−</button></div>
+  <div id="load">กำลังโหลดโมเดล</div>
+</div>
+<div id="ctl">
+  <fieldset id="fr" aria-label="เลือกกรอบ"></fieldset>
+  <div class="r">
+    <fieldset id="vw" aria-label="มุมมอง"></fieldset>
+    <label class="ex">แยกชิ้น <input id="ex" type="range" min="0" max="100" value="0"></label>
+    <label><input id="xr" type="checkbox"> มองทะลุตัวเครื่อง</label>
+    <label><input id="wl" type="checkbox"> แขวนผนัง</label>
+  </div>
+</div>
+<section class="t">
+  <div><h2>ทรงเดียวกับ A07</h2><p>โครง 220 × 168.7 × 41 มม. ขอบบนลาด โค้งหลัง R12 และ R9 ชั้นรองจอ 9 มม. แผ่นหน้า 3 มม. ใช้ไฟล์กรอบ F01 ถึง F07 จากชุด A07 ตรงขนาด</p></div>
+  <div><h2>Chain Captain อยู่ในบล็อกด้านขวา</h2><p>ผนังด้านข้างและด้านหลังปิดทึบ มองไม่เห็นตัวเครื่อง ด้านข้างเหลือช่องไมค์กับปุ่มกลม 2 ปุ่ม คือเปิดปิดเครื่องกับ OK กดถึงปุ่มจริง ด้านหลังมีร่องเสียงเล็ก ๆ</p></div>
+  <div><h2>ใส่และถอดจากด้านใน</h2><p>ถอดกรอบหน้า ไขน็อต 1 ตัวที่ตัวล็อก แล้วสอดเครื่องเข้าหรือดึงออกทางด้านหน้า ใส่กรอบกลับก็ปิดมิด</p></div>
+  <div><h2>เสียบ USB-C จากด้านบน</h2><p>ช่องอยู่บนหลังเครื่อง ตรงกับพอร์ตจริง เสียบลงตรง ๆ ขอบช่องบานออกให้หาง่าย</p></div>
+  <div><h2>เปลี่ยนกรอบ</h2><p>ยกกรอบขึ้น 2.6 มม. แล้วดึงออก กรอบเกี่ยวกับโครง 4 จุด มีน็อต 1 ตัวใต้ขอบล่างไว้กันหลุด</p></div>
+  <div><h2>ตั้งโต๊ะ</h2><p>เอน 12° ด้วยขาตั้งแบบหนีบฝืดของรุ่นแรก ต้องกางขาทุกครั้ง ใช้ถ่าน AA 3 ก้อนในรางใต้ฝาหลัง</p></div>
+  <div><h2>พิมพ์ด้วย A1 mini</h2><p>โครง ชั้นรองจอ และกรอบแบ่งอย่างละ 2 ชิ้น กรอบต่อกันที่กึ่งกลางด้วยแถบด้านหลังที่มีตะขอในตัว จึงเห็นรอยต่อบาง ๆ กลางขอบบนและล่าง ทุกรอยต่อมีบังใบซ้อนกัน 2 ถึง 3 มม. กันแสงลอด</p></div>
+  <div><h2>สถานะของแบบ</h2><p>ยังเป็นแบบร่าง ตรวจในโมเดลแล้ว แต่ยังไม่ได้พิมพ์หรือลองกับของจริง</p></div>
+  <div><h2>ความเห็น</h2><p>เขียนไว้ที่ <a href="https://github.com/sowhat0846443335-star/opengallery-73-v3/issues" style="color:inherit">หน้า Issues บน GitHub</a> ได้เลย บอกชื่อกรอบหรือชิ้นส่วนที่พูดถึงด้วย</p></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="models.js"></script>
+<script>
+{
+const M = window.MODEL, $ = i => document.getElementById(i), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stage = $('stage'), rd = new THREE.WebGLRenderer({canvas: $('c'), antialias: true, alpha: true});
+rd.setPixelRatio(Math.min(devicePixelRatio, 2)); rd.outputEncoding = THREE.sRGBEncoding; rd.shadowMap.enabled = true; rd.shadowMap.type = THREE.PCFSoftShadowMap;
+const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, 10, 4000), oc = new THREE.OrbitControls(cam, rd.domElement);
+oc.enableDamping = !still; oc.screenSpacePanning = true; oc.minDistance = 110; oc.zoomSpeed = 1.8; oc.maxDistance = 2200; oc.maxPolarAngle = 1.6;
+sc.add(new THREE.HemisphereLight(0xffffff, 0xb59a80, .62));
+const sun = new THREE.DirectionalLight(0xfff3e2, .75); sun.position.set(-190, 330, 270); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0006; sun.shadow.normalBias = .5; sun.shadow.radius = 5;
+Object.assign(sun.shadow.camera, {left: -260, right: 260, top: 260, bottom: -260, near: 50, far: 1000}); sc.add(sun);
+const bk = new THREE.DirectionalLight(0xffffff, .5); bk.position.set(220, 200, -320); sc.add(bk);
+const sd = new THREE.DirectionalLight(0xfff6ea, .42); sd.position.set(330, 260, -60); sd.castShadow = true; sd.shadow.mapSize.set(2048, 2048); sd.shadow.bias = -.0006; sd.shadow.normalBias = .5; Object.assign(sd.shadow.camera, {left: -240, right: 240, top: 240, bottom: -240, near: 50, far: 900}); sc.add(sd);   // models the USB-C bay
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShadowMaterial({opacity: .24})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
+
+// CAD (X right, Y back, Z up) -> three (x, z, -y)
+function geo(b64) {
+  const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+  const v = new Int16Array(u.buffer), p = new Float32Array(v.length);
+  for (let i = 0; i < v.length; i += 3) { p[i] = v[i] / 100; p[i + 1] = v[i + 2] / 100; p[i + 2] = -v[i + 1] / 100; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.computeVertexNormals(); return g;
+}
+function wood(base, grain) {                                  // straight grain, drawn once
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512; const x = c.getContext('2d'); x.fillStyle = base; x.fillRect(0, 0, 512, 512);
+  let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 420; i++) { x.strokeStyle = grain; x.globalAlpha = .06 + r() * .22; x.lineWidth = .6 + r() * 2.2; const y = r() * 512, a = r() * 5; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(170, y + a, 340, y - a, 512, y); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; return t;
+}
+function linen() {                                          // woven cloth, drawn once
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#7d6b59'; x.fillRect(0, 0, 256, 256); let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 256; i += 4) for (let j = 0; j < 256; j += 4) { x.fillStyle = (i + j) / 4 % 2 ? '#96836f' : '#675746'; x.globalAlpha = .25 + r() * .5; x.fillRect(i, j, 4, 3); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
+}
+const mt = (color, rough = .75, metal = 0, o = {}) => new THREE.MeshStandardMaterial({color: new THREE.Color(color).convertSRGBToLinear(), roughness: rough, metalness: metal, side: THREE.DoubleSide, ...o});
+const C = {wood: mt(0xffffff, .5, 0, {map: wood('#57291a', '#200b05')}), oak: mt(0xffffff, .65, 0, {map: wood('#d9b483', '#a87b47')}), gold: mt(0xd6a544, .32, .45), green: mt(0x24432f, .55), black: mt(0x1d1d1f, .6), taupe: mt(0x9d8778, .7), lilac: mt(0xb39acb, .7), orange: mt(0xf07a13, .55),
+  mat2: mt(0xb7a996, .85), body: mt(0xb4a494, .75), body2: mt(0xb4a494, .75), mat: mt(0xf1e6d4, .95), grey: mt(0xb9b4ac, .8), cap: mt(0xe9e7e2, .5), btn: mt(0x3a3a3c, .5), pcb: mt(0x1f5a87, .6), ffc: mt(0xd98b2b, .6), batt: mt(0x26282b, .6), steel: mt(0x9a9a9a, .35, .6), panel: mt(0xe4e2dc, .8), red: mt(0xc9202a, .5), linen: mt(0xffffff, .95, 0, {map: linen()}), brass: mt(0xc79a4b, .35, .5), rubber: mt(0x2c2b2a, .9), cream: mt(0xe9dcc3, .8), cream2: mt(0xf3e9d5, .75)};
+const PM = {tray_a: 'mat2', tray_b: 'mat2', case_a: 'body', case_b: 'body', backer: 'grey', cover: 'linen', clip: 'body2', keys: 'brass', pad: 'rubber', hinge_base: 'brass', hinge_cap: 'brass', leg: 'body', panel: 'panel', hat: 'pcb', adapter: 'pcb', ffc: 'ffc', battery: 'batt', ext_pins: 'btn', screws: 'steel', cv_screws: 'brass', captain: 'cap', buttons: 'btn'};
+const EX = {tray_a: 0, tray_b: 0, panel: 26, backer: 46, adapter: 66, ffc: 66, hat: 72, screws: 92, case_a: 105, case_b: 105, pad: 105, battery: 165, cover: 200, hinge_base: 180, leg: 235, hinge_cap: 250, cv_screws: 265, captain: -38, buttons: -38, lcd: -38, ext_pins: -38, clip: -66, keys: 105, art: 26};
+
+const lean = new THREE.Group(), asm = new THREE.Group(), O = {}; lean.add(asm); sc.add(lean);
+const add = (n, g, m) => { const h = new THREE.Mesh(g, m); h.castShadow = h.receiveShadow = true; asm.add(h); return O[n] = h; };
+for (const n in PM) add(n, geo(M.mesh[n]), C[PM[n]].clone());
+{ const p = O.cover.geometry.attributes.position, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { uv[i * 2] = p.getX(i) / 32; uv[i * 2 + 1] = p.getY(i) / 32; } O.cover.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+const [ay, az] = M.axle; O.leg.geometry.translate(0, -az, ay);
+
+const [ax, z0, z1, yp] = M.panel, img = new Image(), tex = new THREE.Texture(img); tex.encoding = THREE.sRGBEncoding; img.onload = () => { tex.needsUpdate = true; }; img.src = M.art;
+add('art', new THREE.PlaneGeometry(ax * 2, z1 - z0).translate(0, (z0 + z1) / 2, -yp + .06), new THREE.MeshStandardMaterial({map: tex, roughness: .9})).castShadow = false;
+const lc = document.createElement('canvas'); lc.width = lc.height = 240; const lt = new THREE.CanvasTexture(lc); lt.encoding = THREE.sRGBEncoding;
+const drawLcd = () => { const x = lc.getContext('2d'); x.fillStyle = '#10151a'; x.fillRect(0, 0, 240, 240); x.fillStyle = '#2f9e63'; x.fillRect(16, 60, 208, 120); x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '600 34px "IBM Plex Sans Thai",Thonburi,sans-serif'; x.fillText('พร้อมใช้งาน', 120, 132); x.font = '22px "IBM Plex Sans Thai",sans-serif'; x.fillText('78%', 206, 34); lt.needsUpdate = true; };
+drawLcd(); document.fonts && document.fonts.ready.then(drawLcd);
+const [lx, lz, ly] = M.lcd, lcd = add('lcd', new THREE.PlaneGeometry(27.72, 27.72).rotateY(Math.PI / 2).translate(lx + .02, lz, -ly), new THREE.MeshBasicMaterial({map: lt})); lcd.castShadow = false;
+
+// frames
+const names = [['walnut', 'วอลนัตขอบทอง', '#57291a'], ['green', 'เขียวลายทอง', '#24432f'], ['black', 'ดำเรียบ', '#1d1d1f'], ['cream', 'วินเทจ', '#e9dcc3'], ['soft', 'เทามน', '#9d8778'], ['oak', 'โอ๊ก', '#d9b483'], ['scallop', 'หยักม่วง', '#b39acb'], ['', 'ไม่ใส่กรอบ', '#b7a996']];
+const F = {}, slot = new THREE.Group(); asm.add(slot);
+function build(n) {
+  if (F[n] || !n) return F[n]; const g = new THREE.Group();
+  for (const q of M.frames[n]) {
+    const e = geo(q.b), m = C[q.c]; if (m.map) {                // grain runs along each bar
+      const p = e.attributes.position, uv = new Float32Array(p.count * 2);
+      for (let i = 0; i < p.count; i += 3) { const x = (p.getX(i) + p.getX(i + 1) + p.getX(i + 2)) / 3, y = (p.getY(i) + p.getY(i + 1) + p.getY(i + 2)) / 3, side = 113 - Math.abs(x) < 86.5 - Math.abs(y - 67.5);
+        for (let k = i; k < i + 3; k++) { const a = side ? p.getY(k) : p.getX(k), b = side ? p.getX(k) : p.getY(k); uv[k * 2] = a / 160; uv[k * 2 + 1] = (b + p.getZ(k) * .7) / 60; } }
+      e.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+    const h = new THREE.Mesh(e, m); h.castShadow = h.receiveShadow = true; g.add(h);
+  }
+  return F[n] = g;
+}
+let swing = 1, cur = 'walnut', want = 'walnut', off = 0, ex = 0, exT = 0;           // off: 0 = frame hooked on, 1 = taken away
+let wall = false; const wp = new THREE.Mesh(new THREE.PlaneGeometry(1400, 900), mt(0xe6d6c0, .95, 0, {side: THREE.FrontSide})); wp.receiveShadow = true; wp.visible = false; sc.add(wp);
+const rest = () => { const [y, z] = M.rest; asm.position.set(0, -z, y); lean.rotation.x = wall ? 0 : -M.lean; wp.visible = wall; floor.visible = !wall; stage.classList.toggle('wall', wall); wp.position.set(0, 78, -M.depth - .2); };
+rest('walnut'); slot.add(build('walnut'));
+
+const TG = [['keys', 'ปุ่มเปิดปิด', [111.6, 26.2, 130.5], [60, -10], 3], ['keys', 'ปุ่ม OK', [111.6, 26.2, 93.5], [60, 20], 3], ['case_b', 'เสียบ USB-C จากด้านบน', [101, 19, 149], [-60, -30]], ['cover', 'รางถ่านอยู่ใต้ฝานี้', [-54, 41, 60], [70, 40]], ['cover', 'รูแขวนผนัง', [-60, 41, 119], [70, -50]], ['leg', 'ขาตั้ง', null, [70, 50]]]
+  .map(([o, t, p, d, f, under]) => { const e = document.createElement('div'); e.className = 'tag'; e.textContent = t; $('tags').append(e); return {o, p, d, e, f, under}; });
+const v3 = new THREE.Vector3();
+function tags() {
+  const w = stage.clientWidth, h = stage.clientHeight, k = Math.min(1, w / 900), near = cam.position.distanceTo(oc.target) < D0 * .72, still0 = ex < .02 && !near; document.querySelector('header').hidden = near; let s = '';
+  for (const t of TG) { const dz = (cam.position.z - oc.target.z) / cam.position.distanceTo(oc.target), on = still0 && (t.f > 2 ? (cam.position.x - oc.target.x) / cam.position.distanceTo(oc.target) > .5 : t.f ? dz > .25 && off < .02 : dz < -.25); const vis = on && O[t.o].visible && !(t.under && O[t.under].visible); t.e.hidden = !vis; if (!vis) continue;
+    if (t.p) v3.set(t.p[0], t.p[2], -t.p[1]); else O.leg.localToWorld(v3.set(0, -70, -6)); if (t.p) asm.localToWorld(v3); v3.project(cam);
+    const x = (v3.x + 1) / 2 * w, y = (1 - v3.y) / 2 * h, bw = t.e.offsetWidth, tx = Math.max(6, Math.min(w - bw - 6, x + t.d[0] * k - (t.d[0] < 0 ? bw : 0))), ty = Math.max(w > 700 ? 116 : 96, y + t.d[1] * k);
+    t.e.style.transform = `translate(${tx}px,${ty - 14}px)`; s += `<line x1="${x}" y1="${y}" x2="${t.d[0] < 0 ? tx + bw : tx}" y2="${ty}"/><circle cx="${x}" cy="${y}" r="3.5"/>`; }
+  $('lead').innerHTML = s;
+}
+const VW = {front: ['ด้านหน้า', [230, 110, 560]], side: ['ด้านข้าง', [560, 90, 60]], back: ['ด้านหลัง', [170, 190, -590]], wall: ['', [250, 90, 560]]}; let go = null;
+const dist = () => Math.max(1, 1.18 / cam.aspect) * (1 + ex * .45);
+function view(n) { go = new THREE.Vector3(...VW[n][1]).setLength(560 * dist()); press('vw', n); }
+const press = (id, v) => { for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.v === v); };
+$('fr').innerHTML = names.map(([v, t, c]) => `<button data-v="${v}"><i style="border-color:${c}"></i>${t}</button>`).join('');
+$('vw').innerHTML = Object.keys(VW).filter(v => VW[v][0]).map(v => `<button data-v="${v}">${VW[v][0]}</button>`).join('');
+$('fr').onclick = e => { const b = e.target.closest('button'); if (b) { want = b.dataset.v; press('fr', want); } };
+$('vw').onclick = e => { const b = e.target.closest('button'); if (b) view(b.dataset.v); };
+$('ex').oninput = e => { exT = e.target.value / 100; }; $('xr').onchange = e => { for (const n of ['tray_a', 'tray_b', 'case_a', 'case_b', 'cover', 'clip']) Object.assign(O[n].material, {transparent: e.target.checked, opacity: e.target.checked ? .22 : 1, depthWrite: !e.target.checked, needsUpdate: true}); };
+$('wl').onchange = e => { wall = e.target.checked; rest(cur); if (wall) view('wall'); };
+oc.addEventListener('start', () => { go = null; }); rd.domElement.addEventListener('wheel', () => { go = null; }, {passive: true});
+
+// camera = target + offset; fit() keeps the person's own zoom when the window or the exploded distance changes
+const V3 = (...a) => new THREE.Vector3(...a), base = V3(0, 78, -14), sp = new THREE.Spherical(), sq = new THREE.Spherical(); let D0 = 560;
+const scale = k => cam.position.sub(oc.target).multiplyScalar(k).clampLength(oc.minDistance, oc.maxDistance).add(oc.target);
+function fit() { const d = 560 * dist(); if (Math.abs(d - D0) > 1e-3) scale(d / D0); D0 = d; }
+$('zi').onclick = () => { go = null; scale(1 / 1.3); }; $('zo').onclick = () => { go = null; scale(1.3); };
+function size() { const w = stage.clientWidth, h = stage.clientHeight; rd.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); fit(); }
+let last = 0;
+function tick(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t; const st = still ? 1 : dt * 2.6;
+  if (cur !== want) { off = Math.min(1, off + st); if (off >= 1) { if (F[cur]) slot.remove(F[cur]); cur = want; const g = build(cur); if (g) slot.add(g); rest(cur); } } else off = Math.max(0, off - st);
+  ex += (exT - ex) * (still ? 1 : Math.min(1, dt * 9)); fit();
+  for (const n in EX) O[n].position.z = -EX[n] * ex; O.tray_b.position.x = -26 * ex; O.case_b.position.x = 30 * ex; for (const n of ['captain', 'buttons', 'lcd', 'ext_pins']) O[n].position.x = 0; O.keys.position.x = 52 * ex; O.pad.position.y = -22 * ex;
+  swing += ((wall || ex > .02 ? 0 : 1) - swing) * (still ? 1 : Math.min(1, dt * 6)); O.leg.rotation.x = M.open * swing * Math.PI / 180; O.leg.position.set(0, az, -ay - EX.leg * ex);
+  const s = Math.max(0, off - .15) / .85; slot.position.set(0, 2.7 * Math.min(1, off / .15), 90 * s * s + 60 * ex); slot.visible = off < 1;
+  const nb = V3(0, 78, -14 - 60 * ex), db = nb.clone().sub(base); base.copy(nb); oc.target.add(db); cam.position.add(db);
+  if (go) {                                                    // swing round to the chosen view, zoom and pan reset
+    const f = still ? 1 : Math.min(1, dt * 5); sp.setFromVector3(cam.position.clone().sub(oc.target)); sq.setFromVector3(go);
+    const d = Math.atan2(Math.sin(sq.theta - sp.theta), Math.cos(sq.theta - sp.theta)); sp.theta += d * f; sp.phi += (sq.phi - sp.phi) * f; sp.radius += (D0 - sp.radius) * f;
+    oc.target.lerp(base, f); cam.position.setFromSpherical(sp).add(oc.target); if (Math.abs(d) < .004 && Math.abs(D0 - sp.radius) < 1 && oc.target.distanceTo(base) < .5) go = null; }
+  oc.update(); rd.render(sc, cam); tags(); requestAnimationFrame(tick);
+}
+const ro = new ResizeObserver(size); ro.observe(stage); oc.target.copy(base); cam.position.set(...VW.front[1]).setLength(560).add(base); size(); press('fr', want); view('front'); $('load').hidden = true; requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
